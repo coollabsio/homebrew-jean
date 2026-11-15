@@ -1,6 +1,6 @@
 cask "jean" do
-  version "1.0.15"
-  sha256 "3609604f47ead66296fc011776ab1f619906d8b4dec07f081f40bcf750b26492"
+  version "1.0.16"
+  sha256 "744ece14daab9d1eadbceab941f14f1ad5670f18a854524d54dfeeec50c449a7"
 
   url "https://github.com/coollabsio/jean/releases/download/v#{version}/Jean_#{version}_universal.dmg"
   name "Jean"
