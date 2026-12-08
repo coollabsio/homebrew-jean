@@ -23,7 +23,18 @@ jobs:
         run: |
           VERSION="${{ github.event.inputs.version }}"
           VERSION_CLEAN="${VERSION#v}"
-          DMG_URL="https://github.com/coollabsio/jean/releases/download/v${VERSION_CLEAN}/Jean_${VERSION_CLEAN}_universal.dmg"
+          # Jean 1.1 and later (Go + MyGo) name the disk image jean-<version>.dmg
+          # and need macOS 12. Jean 1.0 (Tauri) used Jean_<version>_universal.dmg.
+          BASE="https://github.com/coollabsio/jean/releases/download/v${VERSION_CLEAN}"
+          if curl -sfIL -o /dev/null "$BASE/jean-${VERSION_CLEAN}.dmg"; then
+            DMG_URL="$BASE/jean-${VERSION_CLEAN}.dmg"
+            DMG_NAME='jean-#{version}.dmg'
+            MACOS=':monterey'
+          else
+            DMG_URL="$BASE/Jean_${VERSION_CLEAN}_universal.dmg"
+            DMG_NAME='Jean_#{version}_universal.dmg'
+            MACOS=':big_sur'
+          fi
 
           echo "Downloading DMG from: $DMG_URL"
           SHA256=$(curl -sL "$DMG_URL" | shasum -a 256 | awk '{ print $1 }')
@@ -40,7 +51,7 @@ jobs:
             version "${VERSION_CLEAN}"
             sha256 "${SHA256}"
 
-            url "https://github.com/coollabsio/jean/releases/download/v#{version}/Jean_#{version}_universal.dmg"
+            url "https://github.com/coollabsio/jean/releases/download/v#{version}/${DMG_NAME}"
             name "Jean"
             desc "AI Assistant desktop application"
             homepage "https://github.com/coollabsio/jean"
@@ -50,7 +61,7 @@ jobs:
               strategy :github_latest
             end
 
-            depends_on macos: :big_sur
+            depends_on macos: ${MACOS}
 
             app "Jean.app"
 
