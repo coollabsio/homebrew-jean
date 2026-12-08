@@ -1,8 +1,8 @@
 cask "jean" do
-  version "1.0.21"
-  sha256 "1c4ec9a659284cabb7177f18202ed61441b984ed2a83378c9cbec3c5633caaa3"
+  version "1.1.0"
+  sha256 "3669f5fb14606a13ca8700d046a41111d75a7bb6c8f7901e94840723a39cf9d4"
 
-  url "https://github.com/coollabsio/jean/releases/download/v#{version}/Jean_#{version}_universal.dmg"
+  url "https://github.com/coollabsio/jean/releases/download/v#{version}/jean-#{version}.dmg"
   name "Jean"
   desc "AI Assistant desktop application"
   homepage "https://github.com/coollabsio/jean"
@@ -12,7 +12,7 @@ cask "jean" do
     strategy :github_latest
   end
 
-  depends_on macos: :big_sur
+  depends_on macos: :monterey
 
   app "Jean.app"
 
